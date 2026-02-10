@@ -1,0 +1,230 @@
+02.11 1:31 AM
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Leela ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #ffe6ec, #ffffff);
+  color: #333;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  padding: 80px 20px;
+  animation: fadeIn 1.5s ease;
+}
+
+h1 {
+  color: #c2185b;
+  font-size: 36px;
+}
+
+p {
+  font-size: 18px;
+  max-width: 760px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+.heart {
+  font-size: 50px;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+  margin-top: 25px;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Music Button */
+#musicBtn {
+  margin-top: 20px;
+  padding: 12px 26px;
+  font-size: 16px;
+  background-color: #c2185b;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+/* Surprise Button */
+#secretBtn {
+  display: none;
+  margin-top: 30px;
+  padding: 14px 30px;
+  font-size: 18px;
+  background-color: #c2185b;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+/* Modal */
+#modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  align-items: center;
+  justify-content: center;
+}
+
+#modalContent {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 320px;
+  animation: fadeIn 0.8s ease;
+}
+
+footer {
+  font-size: 16px;
+  color: #666;
+  padding-bottom: 40px;
+}
+
+/* Floating hearts */
+.floating-heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<section>
+  <h1>Hey Leela ❤️</h1>
+  <p>
+    Indha chinna website… only unakaaga dhaan <br>
+    6 years aanaalum, nee innum enaku first smile madhiri dhaan.
+  </p>
+
+  <button id="musicBtn" onclick="playMusic()">▶️ Play Music</button>
+
+  <div class="heart" onclick="showSurprise()"></div>
+  <p style="font-size:15px;">(Indha heart ah click pannunga )</p>
+</section>
+
+<section>
+  <h1>Enaku Un mela Romba Proud ❤️</h1>
+  <p>
+    Un kindness, un strength,<br>
+    ellathukum naan romba proud 🥹<br><br>
+    Nee sirichaale podhum,<br>
+    en bad day kooda good day aagum.
+  </p>
+</section>
+
+<section>
+  <h1>Our Cute Memories </h1>
+  <p>
+    Namma first meet… romba cute & funny <br><br>
+    Andha local train journeys la,<br>
+    pesinadhu, sirichadhu…<br>
+    adhellam enaku real happiness ❤️
+  </p>
+</section>
+
+<section>
+  <h1>My Valentine </h1>
+  <p>
+    Nee just en Valentine illa Leela,<br>
+    nee dhaan en best friend, en comfort, en home.<br><br>
+    6 years kazhichum,<br>
+    naan unna dhaan choose pannren — everyday ❤️
+  </p>
+
+  <button id="secretBtn" onclick="openModal()"> Open Your Surprise</button>
+</section>
+
+<section>
+  <h1>Happy Valentine’s Day ❤️</h1>
+  <p>
+    Always yours,<br>
+    <strong>Santhosh Kumar</strong>
+  </p>
+  <div class="heart">❤️</div>
+</section>
+
+<footer>
+  Made with love, sirippu & memories 
+</footer>
+
+<!-- Modal -->
+<div id="modal" onclick="closeModal()">
+  <div id="modalContent">
+    <p>
+      Leela ❤️<br><br>
+      6 years aachu…<br>
+      Innum first meet madhiri dhaan feel aagudhu 🥹<br><br>
+      Local train la namma sirichadhu,<br>
+      pesinadhu… ellame permanent ❤️<br><br>
+      I’m so proud of you.<br>
+      I still choose you. Always.
+      <br><br>– Santhosh
+    </p>
+  </div>
+</div>
+
+<script>
+function playMusic() {
+  document.getElementById("bgMusic").play();
+}
+
+function showSurprise() {
+  document.getElementById("secretBtn").style.display = "inline-block";
+}
+
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+/* Floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 800);
+</script>
+
+</body>
+</html>
+
